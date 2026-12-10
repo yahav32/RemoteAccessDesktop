@@ -11,7 +11,7 @@ class NetworkManager:
             len_prefix = struct.pack('!I', len(data))
             self.sock.sendall(len_prefix + data)
             return True
-        except Exception as e:
+        except socket.error as e:
             print(f"[ERROR] {e}")
             return False
 
